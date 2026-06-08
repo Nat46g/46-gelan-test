@@ -3,1077 +3,407 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>46° GELAN - Grupo Escoteiro Lagoa do Nado</title>
     <meta name="description"
         content="46° Grupo Escoteiro Lagoa do Nado - Movimento escoteiro em Belo Horizonte para jovens de 6,5 a 21 anos">
-    <meta name="keywords" content="escotismo, grupo escoteiro, lagoa do nado, belo horizonte, atividades jovens">
-    <meta name="author" content="46° GELAN">
 
-    <!-- Open Graph -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="keywords"
+        content="escotismo, grupo escoteiro, Belo Horizonte, jovens, atividades, acampamentos, educação, 46° GELAN">
+    <meta name="author" content="46° GELAN">
     <meta property="og:title" content="46° GELAN - Grupo Escoteiro Lagoa do Nado">
     <meta property="og:description" content="Movimento escoteiro em Belo Horizonte para jovens de 6,5 a 21 anos">
-    <meta property="og:type" content="website">
-
-    <!-- Favicon -->
-    <link rel="icon" href="gelan1.png">
-
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <meta property="og:image" content="gelan1">
+    <meta property="og:url" content="https://46gelan.org.br">
+    <meta name="theme-color" content="#006600">
+    <link rel="apple-touch-icon" href="gelan1.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Reset e configurações gerais */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary-green: #006600;
-            --secondary-green: #009105;
-            --light-green: #e8f5e9;
-            --accent-orange: #d70000;
-            --dark-orange: #ff0000;
-            --white: #ffffff;
-            --light-gray: #f5f5f5;
-            --dark-gray: #333333;
-            --text-dark: #212121;
-            --text-light: #757575;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-        }
-
-        body {
-            background-color: var(--secondary-green);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        .section-padding {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            color: var(--white);
-            position: relative;
-        }
-
-        .section-title:after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 3px;
-            background-color: var(--accent-orange);
-            margin: 15px auto;
-        }
-
-        .btn {
+        /* Fallback para ícones */
+        .bi::before {
             display: inline-block;
-            background-color: var(--accent-orange);
-            color: var(--white);
-            padding: 12px 30px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            text-align: center;
+            font-family: "Bootstrap Icons" !important;
+            font-style: normal;
+            font-weight: normal !important;
+            font-variant: normal;
+            text-transform: none;
+            line-height: 1;
+            vertical-align: -.125em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        .btn:hover {
-            background-color: var(--dark-orange);
-            transform: translateY(-3px);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--accent-orange);
-            color: var(--accent-orange);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--accent-orange);
-            color: var(--white);
-        }
-
-        .card {
-            background-color: var(--white);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            height: 100%;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-        }
-
-        .card-content {
-            padding: 25px;
-        }
-
-        .card h3 {
-            color: var(--primary-green);
-            margin-bottom: 15px;
-            font-size: 1.3rem;
-        }
-
-        .card p {
-            color: var(--text-dark);
-            margin-bottom: 15px;
-        }
-
-        .card ul {
-            padding-left: 20px;
-            margin-bottom: 15px;
-        }
-
-        .card li {
-            margin-bottom: 8px;
-            color: var(--text-dark);
-        }
-
-        /* Header e Navegação */
-        header {
-            background-color: var(--white);
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
+        /* Preloader */
+        .preloader {
+            position: fixed;
             top: 0;
-            z-index: 1000;
-            transition: var(--transition);
-        }
-
-        .header-scrolled {
-            padding: 0.7rem 0;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 60px;
-            margin-right: 15px;
-            max-width: 100%;
-        }
-
-        .logo h1 {
-            font-size: 1.5rem;
-            line-height: 1.2;
-            color: var(--primary-green);
-        }
-
-        .logo small {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-light);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 20px;
-        }
-
-        nav ul li a {
-            color: var(--primary-green);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            padding: 8px 12px;
-            border-radius: 4px;
-            position: relative;
-        }
-
-        nav ul li a:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 50%;
-            background-color: var(--accent-orange);
-            transition: var(--transition);
-        }
-
-        nav ul li a:hover:after,
-        nav ul li a.active:after {
-            width: 100%;
             left: 0;
-        }
-
-        nav ul li a:hover,
-        nav ul li a.active {
-            color: var(--accent-orange);
-        }
-
-        .external-link {
-            background-color: var(--accent-orange);
-            color: var(--white) !important;
-            padding: 8px 15px !important;
-            border-radius: 4px;
-        }
-
-        .external-link:hover {
-            background-color: var(--dark-orange);
-            color: var(--white) !important;
-        }
-
-        .external-link:after {
-            display: none;
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--primary-green);
-            transition: var(--transition);
-        }
-
-        .mobile-menu:hover {
-            color: var(--accent-orange);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: url("https://www.gelan.com.br/wp-content/uploads/2024/10/005.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--white);
-            text-align: center;
-            padding: 150px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero1 {
-            background:  url("https://www.gelan.com.br/wp-content/uploads/2024/10/006.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--white);
-            text-align: center;
-            padding: 150px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero2 {
-            background: url("https://i.ytimg.com/vi/askjDxbEse0/maxresdefault.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--white);
-            text-align: center;
-            padding: 150px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero3 {
-            background: url("https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--white);
-            text-align: center;
-            padding: 150px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero4 {
-            background: url("https://www.gelan.com.br/wp-content/uploads/2024/10/004.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--white);
-            text-align: center;
-            padding: 150px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            padding: 0 20px;
-        }
-
-        .hero h2 {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 30px;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Cards Section */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        /* Formulário */
-        .form-container {
-            background-color: var(--white);
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 1rem;
-            transition: var(--transition);
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
         }
 
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary-green);
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(0, 102, 0, 0.2);
-        }
-
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        /* Estados de loading */
-        .loading {
-            opacity: 0.7;
+        .preloader.hidden {
+            opacity: 0;
             pointer-events: none;
         }
 
-        .btn-loading {
-            position: relative;
-            color: transparent;
-        }
-
-        .btn-loading::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            top: 50%;
-            left: 50%;
-            margin-left: -10px;
-            margin-top: -10px;
-            border: 2px solid var(--white);
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-green);
             border-radius: 50%;
-            border-top-color: transparent;
-            animation: spin 1s ease-in-out infinite;
+            animation: spin 1s linear infinite;
         }
 
         @keyframes spin {
-            to {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
                 transform: rotate(360deg);
             }
         }
 
-        .status-message {
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 5px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .status-success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-
-        .status-error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-
-        /* Páginas */
-        .page {
-            display: none;
-            min-height: 70vh;
-        }
-
-        .page.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Página Ramos */
-        .ramo-section {
-            margin-bottom: 60px;
-        }
-
-        .ramo-hero {
-            background-size: cover;
-            background-position: center;
-            color: var(--white);
-            text-align: center;
-            padding: 100px 0;
-            margin-bottom: 40px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .ramo-hero:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-        }
-
-        .ramo-hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            padding: 0 20px;
-        }
-
-        
-        
-
-        .lobinho-hero {
-            background:  url('https://static.wixstatic.com/media/028595_d7e7c0bb66df451c82e7ece248c7b0c0~mv2.png/v1/fill/w_1080,h_339,al_c/028595_d7e7c0bb66df451c82e7ece248c7b0c0~mv2.png') center/cover no-repeat;
-        }
-
-        .escoteiro-hero {
-            background: url('https://static.wixstatic.com/media/028595_21b6958c2d1d4c8ba091bcd45d5761a4~mv2.png/v1/fill/w_980,h_260,al_c,usm_0.66_1.00_0.01/028595_21b6958c2d1d4c8ba091bcd45d5761a4~mv2.png') center/cover no-repeat;
-        }
-
-        .senior-hero {
-            background: url('https://static.wixstatic.com/media/028595_763eb0222e8d44f7885b7783285348a5~mv2.png/v1/fill/w_1080,h_339,al_c/028595_763eb0222e8d44f7885b7783285348a5~mv2.png') center/cover no-repeat;
-        }
-
-        .pioneiro-hero {
-            background:  url('https://static.wixstatic.com/media/028595_ffa4d841eeb4402eb61ac346c7fd82d1~mv2.png/v1/fill/w_1080,h_339,al_c/028595_ffa4d841eeb4402eb61ac346c7fd82d1~mv2.png') center/cover no-repeat;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--white);
-            color: var(--text-dark);
-            padding: 60px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-section h3 {
-            color: var(--primary-green);
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-section h3:after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 50px;
-            height: 2px;
-            background-color: var(--accent-orange);
-        }
-
-        .footer-section p {
-            margin-bottom: 10px;
-            color: var(--text-dark);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 15px;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: var(--light-gray);
-            color: var(--primary-green);
-            border-radius: 50%;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background-color: var(--primary-green);
-            color: var(--white);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(0, 0, 0, 0.1);
-            color: var(--text-light);
-        }
-
-        /* Back to Top Button */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background-color: var(--accent-orange);
-            color: var(--white);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 999;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .back-to-top:hover {
-            background-color: var(--dark-orange);
-            transform: translateY(-3px);
-        }
-
-        /* Seção com conteúdo sobre fundo */
-        .content-with-background {
-            background: #009105,  url("https://tse2.mm.bing.net/th/id/OIP.Ys6P-dOTGsxgcfXRtLRKZwHaDF?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--white);
-            padding: 80px 0;
-        }
-
-        .content-with-background .section-title {
-            color: var(--white);
-        }
-
-        .content-with-background .card {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-        }
-
-        /* Responsividade */
-        @media (max-width: 992px) {
-            .hero h2 {
-                font-size: 2.3rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .ramo-hero h2 {
-                font-size: 2rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .logo {
-                margin-bottom: 15px;
-                justify-content: center;
-            }
-
-            nav {
-                width: 100%;
-            }
-
-            nav ul {
-                flex-direction: column;
-                width: 100%;
-                display: none;
-                margin-top: 15px;
-                background-color: var(--white);
-                border-radius: 8px;
-                padding: 15px;
-                box-shadow: var(--shadow);
-            }
-
-            nav ul.show {
-                display: flex;
-            }
-
-            nav ul li {
-                margin: 5px 0;
-                width: 100%;
-                text-align: center;
-            }
-
-            nav ul li a {
-                display: block;
-                padding: 10px;
-            }
-
-            .mobile-menu {
-                display: block;
-                position: absolute;
-                top: 20px;
-                right: 20px;
-            }
-
-            .hero {
-                padding: 100px 0;
-                background-attachment: scroll;
-            }
-
-            .hero h2 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .ramo-hero {
-                padding: 80px 0;
-            }
-
-            .ramo-hero h2 {
-                font-size: 1.8rem;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .form-container {
-                padding: 25px;
-            }
-
-            .section-padding {
-                padding: 60px 0;
-            }
-
-            .back-to-top {
-                bottom: 20px;
-                right: 20px;
-                width: 45px;
-                height: 45px;
-            }
-
-            .content-with-background {
-                background-attachment: scroll;
-                padding: 60px 0;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo h1 {
-                font-size: 1.2rem;
-            }
-
-            .hero {
-                padding: 80px 0;
-            }
-
-            .hero h2 {
-                font-size: 1.8rem;
-            }
-
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.9rem;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-
-            .ramo-hero {
-                padding: 60px 0;
-            }
-
-            .ramo-hero h2 {
-                font-size: 1.5rem;
-            }
-
-            .form-container {
-                padding: 20px;
-            }
-        }
-
         /* Acessibilidade */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
+        .keyboard-navigation a:focus,
+        .keyboard-navigation button:focus,
+        .keyboard-navigation input:focus {
+            outline: 3px solid var(--accent-orange);
+            outline-offset: 3px;
         }
     </style>
 </head>
 
 <body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-spinner"></div>
+    </div>
+
     <!-- Header -->
     <header>
         <div class="container">
             <div class="header-content">
-                <div class="logo">
+                <a href="#inicio" class="logo nav-link" data-page="inicio">
                     <img src="gelan1.png" alt="Logo 46° GELAN">
-                    <h1>46° GELAN<br><small>Grupo Escoteiro Lagoa do Nado</small></h1>
-                </div>
-                <div class="mobile-menu" aria-label="Abrir menu" aria-expanded="false">☰</div>
+                    <div class="logo-text">
+                        <h1>46°</h1>
+                        <small>Grupo Escoteiro Lagoa do Nado</small>
+                    </div>
+                </a>
+
+                <button class="mobile-menu" aria-label="Abrir menu" aria-expanded="false">
+                    📜
+                </button>
+
                 <nav>
                     <ul>
-                        <li><a href="#" class="nav-link active" data-page="inicio">Início</a></li>
-                        <li><a href="#" class="nav-link" data-page="gelan">46° GELAN</a></li>
-                        <li><a href="#" class="nav-link" data-page="sobre">Sobre o Escotismo</a></li>
-                        <li><a href="#" class="nav-link" data-page="ramos">Ramos</a></li>
-                        <li><a href="#" class="nav-link" data-page="acampamentos">Atividades</a></li>
-                        <li><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j8Xu91UMzFON1RVMVZEU0hFTDkxTlpHWENROEVGTS4u"
-                                target="_blank" rel="noopener" class="nav-link external-link">Inscreva-se</a></li>
+                        <li><a href="#inicio" class="nav-link active" data-page="inicio">
+                                <span class="nav-text">⛺ Início</span>
+                            </a></li>
+                        <li><a href="#gelan" class="nav-link" data-page="gelan">
+                                <span class="nav-text">🪶 46° GELAN</span>
+                            </a></li>
+                        <li><a href="#sobre" class="nav-link" data-page="sobre">
+                                <span class="nav-text">⚜ Escotismo</span>
+                            </a></li>
+                        <li><a href="#ramos" class="nav-link" data-page="ramos">
+                                <span class="nav-text">🪢 Ramos</span>
+                            </a></li>
+                        <li><a href="#atividades" class="nav-link" data-page="atividades">
+                                <span class="nav-text">🧗🏻‍♂️ Atividades</span>
+                            </a></li>
+                        <li><a href="#voluntario" class="nav-link" data-page="voluntario">
+                                <span class="nav-text">👨‍🏫 Voluntário</span>
+                            </a></li>
+                        <li><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j8Xu91UQ0JRSjQ0S1IzS1gxVE9LQlpUTkdLRDlTSS4u"
+                                target="_blank" rel="noopener" class="btn-inscreva">
+                                <span class="nav-text">➡️ Inscreva-se</span>
+                            </a></li>
                     </ul>
                 </nav>
             </div>
         </div>
     </header>
 
-    <!-- Página Inicial -->
-    <section class="page active" id="inicio">
+    <!-- Página Inicial (sem carrossel, apenas hero simples) -->
+    <section id="inicio" class="page active">
         <div class="hero">
+            <div class="hero-overlay">
+                <div class="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2016/11/14/04/43/boy-1822631_1280.jpg');">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('blob:https://web.whatsapp.com/0f9ab01d-c012-46ee-9c97-560ef5f874f5');">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://www.gelan.com.br/wp-content/uploads/2024/10/004.jpg');">
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('blob:https://web.whatsapp.com/337d4c63-40df-4354-a4cd-2740b129da67');">
+                    </div>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
             <div class="hero-content">
-                <h2>Bem-vindo ao 46° GELAN</h2>
-                <p>Grupo Escoteiro Lagoa do Nado - Uma jornada de aventuras, aprendizagem e desenvolvimento pessoal para
-                    jovens de todas as idades.</p>
-                <li><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j8Xu91UMzFON1RVMVZEU0hFTDkxTlpHWENROEVGTS4u"
-                                target="_blank" rel="noopener" class="nav-link external-link">Inscreva-se</a></li>
+                <h1 class="fade-in-up">Bem-vindo ao 46° GELAN</h1>
+                <p class="fade-in-up">Grupo Escoteiro Lagoa do Nado - Aventuras e aprendizado para jovens de 6,5 a 21
+                    anos.</p>
+                <div class="hero-buttons fade-in-up">
+                    <a href="#ramos" class="btn btn-large nav-link" data-page="ramos">
+                        🪢 Conheça os Ramos
+                    </a>
+                    <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j8Xu91UQ0JRSjQ0S1IzS1gxVE9LQlpUTkdLRDlTSS4u"
+                        target="_blank" rel="noopener" class="btn btn-outline btn-large">
+                        ➡️ Inscreva-se
+                    </a>
+                </div>
             </div>
         </div>
 
         <div class="container section-padding">
             <h2 class="section-title">Conheça o 46° GELAN</h2>
+            <p class="section-subtitle">há 40 anos formando cidadãos conscientes</p>
+
             <div class="cards">
-                <div class="card">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Nossa História</h3>
-                        <p>O 46° GELAN tem uma rica história na comunidade da Lagoa do Nado, formando jovens cidadãos
-                            através do método escoteiro há mais de 35 anos.</p>
-                        <a href="#" class="btn btn-outline nav-link" data-page="gelan">Saiba mais</a>
+                        <div class="card-icon">
+                        </div>
+                        <h3>📖 Nossa História</h3>
+                        <p>Fundado em 1986, formando jovens cidadãos através do método escoteiro na comunidade da Lagoa
+                            do Nado.</p>
+                        <a href="#gelan" class="btn btn-outline nav-link" data-page="gelan">
+                            📖 Saiba mais
+                        </a>
                     </div>
                 </div>
-                <div class="card">
+
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Nossos Ramos</h3>
-                        <p>Atendemos jovens de 6,5 a 21 anos, divididos em ramos específicos conforme a faixa etária,
-                            cada um com seu programa educativo próprio.</p>
-                        <a href="#" class="btn btn-outline nav-link" data-page="ramos">Conheça os ramos</a>
+                        <div class="card-icon">
+                        </div>
+                        <h3>🪢 Nossos Ramos</h3>
+                        <p>Atendemos jovens de 6,5 a 21 anos, divididos em ramos específicos para cada faixa etária.</p>
+                        <a href="#ramos" class="btn btn-outline nav-link" data-page="ramos">
+                            🪢 Ver ramos
+                        </a>
                     </div>
                 </div>
-                <div class="card">
+
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Atividades</h3>
-                        <p>Realizamos acampamentos, excursões, atividades comunitárias e muito mais, sempre com foco no
-                            desenvolvimento integral dos jovens.</p>
-                        <a href="#" class="btn btn-outline nav-link" data-page="acampamentos">Veja nossas atividades</a>
+                        <div class="card-icon">
+                        </div>
+                        <h3>🧗🏻‍♂️ Atividades</h3>
+                        <p>Acampamentos, excursões e atividades comunitárias para desenvolvimento integral dos jovens.
+                        </p>
+                        <a href="#atividades" class="btn btn-outline nav-link" data-page="atividades">
+                            🧗🏻‍♂️ Atividades
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="cta-section">
+            <div class="container">
+                <h2>Pronto para Começar?</h2>
+                <p>Junte-se a nós e viva aventuras inesquecíveis!</p>
+                <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j8Xu91UQ0JRSjQ0S1IzS1gxVE9LQlpUTkdLRDlTSS4u"
+                    target="_blank" rel="noopener" class="btn btn-large">
+                    ➡️ Inscreva-se Agora
+                </a>
+            </div>
+        </div>
     </section>
 
-    <!-- Página 46° GELAN -->
-    <section class="page" id="gelan">
-        <div class="hero1">
+    <!-- Página 46° GELAN (com carrossel) -->
+    <section id="gelan" class="page">
+        <div class="hero hero-carousel" id="hero1-carousel">
+            <div class="hero-overlay">
+                <div class="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active"
+                        style="background-image: url('https://www.gelan.com.br/wp-content/uploads/2024/10/004.jpg');">
+                    </div>
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2021/08/27/10/12/boy-scout-6578332_1280.jpg');">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2016/11/14/04/43/boy-1822631_1280.jpg');">
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2019/07/17/22/06/sri-lanka-4345093_1280.jpg');">
+                    </div>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
+
+            <!-- Conteúdo do hero (não muda com o carrossel) -->
             <div class="hero-content">
-                <h2>46° Grupo Escoteiro Lagoa do Nado</h2>
-                <p>Mais de 35 anos formando cidadãos conscientes e preparando jovens para os desafios da vida</p>
+                <h1 class="fade-in-up">46° GELAN</h1>
+                <p class="fade-in-up">há 40 anos formando cidadãos conscientes</p>
             </div>
         </div>
 
         <div class="container section-padding">
-            <h2 class="section-title">Sobre o 46° GELAN</h2>
+            <h2 class="section-title">Nossa História</h2>
+            <p class="section-subtitle">Trajetória e compromisso com a educação jovem</p>
+
             <div class="cards">
-                <div class="card">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Contexto Histórico</h3>
-                        <p>Fundado em 19 de maio de 1985, o 46° GELAN surgiu durante um período de expansão do escotismo
-                            em Belo Horizonte. A criação do grupo no entorno do Parque Lagoa do Nado foi uma estratégia
-                            para fortalecer a presença do movimento escoteiro na cidade.</p>
+                        <h3>📰 Contexto Histórico</h3>
+                        <p>Fundado em 14 de março de 1986, durante expansão do escotismo em Belo Horizonte.</p>
                     </div>
                 </div>
-                <div class="card">
+
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Sede e Identidade</h3>
-                        <p>Nossa sede está localizada dentro do Parque do Planalto, um importante centro de cultura,
-                            lazer e meio ambiente em Belo Horizonte. Essa localização privilegiada oferece um ambiente
-                            propício para as atividades escoteiras.</p>
+                        <h3>🏡 Sede e Identidade</h3>
+                        <p>Localizado no Parque do Planalto, centro de cultura, lazer e meio ambiente em BH.</p>
                     </div>
                 </div>
-                <div class="card">
+
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Destaques e Tradição</h3>
-                        <p>Ao longo de mais de três décadas, consolidamo-nos como um grupo tradicional e atuante na
-                            Região Escoteira de Minas Gerais, conhecido por:</p>
+                        <h3>🏅 Destaques</h3>
                         <ul>
                             <li>Forte vínculo comunitário</li>
                             <li>Educação ambiental</li>
-                            <li>Manutenção da chama escoteira</li>
+                            <li>Formação de líderes</li>
                         </ul>
                     </div>
                 </div>
-                <div class="card">
+
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Significado</h3>
-                        <p>O 46° GELAN é mais do que um grupo escoteiro; é uma instituição educacional que contribui
-                            para a formação do caráter de jovens belo-horizontinos, baseada no Método Escoteiro e na Lei
-                            e Promessa Escoteira.</p>
+                        <h3>🔰 Missão</h3>
+                        <p>Formar jovens cidadãos baseado no Método Escoteiro e valores.</p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Página Sobre o Escotismo -->
-    <section class="page" id="sobre">
-        <div class="hero2">
-            <div class="hero-content">
-                <h2>Sobre o Escotismo</h2>
-                <p>Um movimento educacional que transforma vidas através de valores e aventuras</p>
             </div>
         </div>
 
         <div class="content-with-background">
-            <div class="container section-padding">
-                <h2 class="section-title">Conheça o Movimento Escoteiro</h2>
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-content">
-                            <h3>O que é o Escotismo?</h3>
-                            <p>O Escotismo é um movimento educacional mundial, voluntário, apartidário, sem fins
-                                lucrativos. Sua proposta é o desenvolvimento do jovem através de um sistema de valores
-                                que prioriza a honra, baseado na Promessa e na Lei escoteira.</p>
-                        </div>
+            <div class="container">
+                <h2 class="section-title1">Nossos Números</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <h3>🎂</h3>
+                        <h3>40</h3>
+                        <p>Anos</p>
                     </div>
-                    <div class="card">
-                        <div class="card-content">
-                            <h3>História do Movimento</h3>
-                            <p>Fundado em 1907 por Robert Baden-Powell após o sucesso de seu acampamento experimental na
-                                Ilha de Brownsea. O 46° GELAN mantém essa tradição na região da Lagoa do Nado,
-                                contribuindo para a formação de jovens líderes.</p>
-                        </div>
+                    <div class="stat-item">
+                        <h3>🧗🏽‍♀️</h3>
+                        <h3>150+</h3>
+                        <p>Jovens</p>
                     </div>
-                    <div class="card">
-                        <div class="card-content">
-                            <h3>Método Escoteiro</h3>
-                            <p>Composto por 7 elementos: Lei e Promessa, Aprender Fazendo, Vida em Equipe, Atividades
-                                Progressivas, Desenvolvimento Pessoal, Vida ao Ar Livre e o Adulto como Referência.</p>
-                        </div>
+                    <div class="stat-item">
+                        <h3>🏕️</h3>
+                        <h3>500+</h3>
+                        <p>Acampamentos</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>🧺</h3>
+                        <h3>100+</h3>
+                        <p>Projetos</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Página Ramos -->
-    <section class="page" id="ramos">
-        <div class="hero3">
+    <!-- Página Sobre o Escotismo (com carrossel) -->
+    <section id="sobre" class="page">
+        <div class="hero hero2 hero-carousel">
+            <div class="hero-overlay">
+                <div class="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active"
+                        style="background-image: url('https://tse4.mm.bing.net/th/id/OIP.Uy2FAWNVGEXOsn89KMGCbQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3');">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.TR9BZ-Z6DayrpRr9FTIJcAHaDL?rs=1&pid=ImgDetMain&o=7&rm=3');">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://th.bing.com/th/id/OIP.yHSR1hRUKa0j-YDQfDIqaQAAAA?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3');">
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2015/03/07/00/39/scouts-662611_1280.jpg');">
+                    </div>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
             <div class="hero-content">
-                <h2>Ramos do Movimento Escoteiro</h2>
-                <p>Cada ramo é cuidadosamente desenvolvido para atender às necessidades específicas de cada faixa etária
-                </p>
+                <h1 class="fade-in-up">Sobre o Escotismo</h1>
+                <p class="fade-in-up">Transformando vidas através de valores e aventuras</p>
             </div>
         </div>
 
         <div class="container section-padding">
-            <!-- Ramo Lobinho -->
-            <div class="ramo-section">
-                <div class="ramo-hero lobinho-hero">
-                    <div class="ramo-hero-content">
-                        <br><br>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-content">
-                        <h3>Descrição</h3>
-                        <p>Baseado no "Livro da Jângal", de Rudyard Kipling, os lobinhos aprendem através de
-                            brincadeiras, desenvolvendo habilidades sociais e valores como honestidade e trabalho em
-                            equipe.</p>
-                        <p>As atividades são focadas em:</p>
-                        <ul>
-                            <li>Brincadeiras educativas</li>
-                            <li>Histórias da Jângal</li>
-                            <li>Atividades manuais</li>
-                            <li>Primeiros contatos com a natureza</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            <h2 class="section-title">O Movimento Escoteiro</h2>
 
-            <!-- Ramo Escoteiro -->
-            <div class="ramo-section">
-                <div class="ramo-hero escoteiro-hero">
-                    <div class="ramo-hero-content">
-                        <br><br>
-                    </div>
-                </div>
-                <div class="card">
+            <div class="cards">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Descrição</h3>
-                        <p>Os escoteiros aprendem técnicas de acampamento, primeiros socorros e exploram a natureza,
-                            desenvolvendo autonomia e responsabilidade.</p>
-                        <p>As atividades incluem:</p>
-                        <ul>
-                            <li>Técnicas de acampamento</li>
-                            <li>Orientação com mapa e bússola</li>
-                            <li>Primeiros socorros básicos</li>
-                            <li>Atividades em patrulhas</li>
-                        </ul>
+                        <h3>⚜ O que é?</h3>
+                        <p>O Movimento Escoteiro é um movimento educacional de jovens que ajuda crianças e adolescentes
+                            a desenvolver valores como responsabilidade, cidadania, liderança, trabalho em equipe e
+                            respeito à natureza, por meio de atividades práticas, jogos, acampamentos e serviço à
+                            comunidade.</p>
                     </div>
                 </div>
-            </div>
 
-            <!-- Ramo Sênior -->
-            <div class="ramo-section">
-                <div class="ramo-hero senior-hero">
-                    <div class="ramo-hero-content">
-                        <br><br>
-                    </div>
-                </div>
-                <div class="card">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Descrição</h3>
-                        <p>Os seniores participam de expedições mais complexas, desenvolvem projetos comunitários e
-                            assumem maiores responsabilidades de liderança.</p>
-                        <p>Destaques do ramo:</p>
-                        <ul>
-                            <li>Expedições de maior complexidade</li>
-                            <li>Projetos comunitários</li>
-                            <li>Desenvolvimento de liderança</li>
-                            <li>Preparação para o Ramo Pioneiro</li>
-                        </ul>
+                        <h3>📰 História</h3>
+                        <p>O Escotismo surgiu em 1907, na Inglaterra, criado por Robert Baden-Powell, um militar
+                            britânico. Após realizar um acampamento experimental com jovens na ilha de Brownsea, ele
+                            escreveu o livro "Escotismo para Rapazes", que se espalhou rapidamente pelo mundo. O
+                            movimento cresceu internacionalmente e hoje está presente em quase todos os países,
+                            adaptando-se às culturas locais, mas mantendo os mesmos valores e princípios.</p>
                     </div>
                 </div>
-            </div>
 
-            <!-- Ramo Pioneiro -->
-            <div class="ramo-section">
-                <div class="ramo-hero pioneiro-hero">
-                    <div class="ramo-hero-content">
-                        <br><br>
-                    </div>
-                </div>
-                <div class="card">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Descrição</h3>
-                        <p>Os pioneiros focam no desenvolvimento de projetos de impacto social e ambiental,
-                            preparando-se para a vida adulta e para servir como voluntários.</p>
-                        <p>Características principais:</p>
+                        <h3>🔰 Método</h3>
                         <ul>
-                            <li>Projetos de impacto social e ambiental</li>
-                            <li>Preparação para a vida adulta</li>
-                            <li>Voluntariado</li>
-                            <li>Consolidação de valores escoteiros</li>
+                            <li>Aprender fazendo</li>
+                            <li>Sistema de equipes (patrulhas)</li>
+                            <li>Progressão pessoal</li>
+                            <li>Lei e Promessa Escoteira</li>
+                            <li>Vida ao ar livre</li>
+                            <li>Apoio de adultos</li>
+                            <li>Atividades atrativas e variadas</li>
                         </ul>
                     </div>
                 </div>
@@ -1081,49 +411,801 @@
         </div>
     </section>
 
-    <!-- Página Atividades -->
-    <section class="page" id="acampamentos">
-        <div class="hero4">
+    <!-- Página Ramos (com carrossel) -->
+    <section id="ramos" class="page">
+        <div class="hero hero3 hero-carousel">
+            <div class="hero-overlay">
+                <div class="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2021/05/04/19/01/tents-6229490_1280.jpg');">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://1.bp.blogspot.com/-58ULxK6QiaQ/WUT4RQP81BI/AAAAAAAABRg/RwOxLdYaR0oxhKY672x0LOMRn1bsDk49QCLcBGAs/s1600/img103.jpg');">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2023/09/03/11/30/fire-8230528_1280.jpg');">
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2023/08/19/05/24/starry-sky-8199764_1280.jpg');">
+                    </div>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
             <div class="hero-content">
-                <h2>Atividades e Acampamentos</h2>
-                <p>Aventuras que transformam e educam para a vida</p>
+                <h1 class="fade-in-up">Ramos Escoteiros</h1>
+                <p class="fade-in-up">Programas específicos para cada faixa etária</p>
+            </div>
+        </div>
+
+        <div class="container section-padding">
+            <!-- Lobinho -->
+            <div class="ramo-section fade-in-up">
+                <div class="ramo-header">
+                    <div class="ramo-icon lobinho">
+                        <!-- Carrossel para fotos do ramo Lobinho -->
+                        <div class="ramo-carousel" data-ramo="lobinho">
+                            <div class="ramo-carousel-slides">
+                                <!-- Slide 1 -->
+                                <div class="ramo-carousel-slide active"
+                                    style="background-image: url('https://www.escoteiros.org.br/wp-content/uploads/2025/07/Logo_ramo_lobinho_principal.png');">
+                                </div>
+                                <!-- Slide 2 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2016/11/08/05/03/adventure-1807495_1280.jpg');">
+                                </div>
+                                <!-- Slide 3 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2017/07/04/03/04/man-2469700_1280.jpg');">
+                                </div>
+                                <!-- Slide 4 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2022/04/15/23/20/fire-7135364_1280.jpg');">
+                                </div>
+                            </div>
+
+                            <!-- Botões de navegação -->
+                            <button class="ramo-carousel-btn ramo-carousel-prev" aria-label="Slide anterior">
+                                ⬅️
+                            </button>
+                            <button class="ramo-carousel-btn ramo-carousel-next" aria-label="Próximo slide">
+                                ➡️
+                            </button>
+
+                            <!-- Indicadores -->
+                            <div class="ramo-carousel-indicators"></div>
+                        </div>
+
+                        <div class="ramo-overlay">
+                            <span class="ramo-age">6,5-10</span>
+                        </div>
+                    </div>
+                    <div class="ramo-header-text">
+                        <h3>Lobinho</h3>
+                        <p class="ramo-subtitle">Aventura na Jângal</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <p>Baseado no "Livro da Jângal", aprendendo através de brincadeiras educativas que desenvolvem
+                            valores essenciais.</p>
+                        <ul>
+                            <li>Brincadeiras educativas e histórias</li>
+                            <li>Atividades manuais e criativas</li>
+                            <li>Primeiro contato com a natureza</li>
+                            <li>Desenvolvimento social e emocional</li>
+                            <li>Cerimônias e tradições da Alcateia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Escoteiro -->
+            <div class="ramo-section fade-in-up">
+                <div class="ramo-header">
+                    <div class="ramo-icon escoteiro">
+                        <!-- Carrossel para fotos do ramo Escoteiro -->
+                        <div class="ramo-carousel" data-ramo="escoteiro">
+                            <div class="ramo-carousel-slides">
+                                <!-- Slide 1 -->
+                                <div class="ramo-carousel-slide active"
+                                    style="background-image: url('https://tse1.mm.bing.net/th/id/OIP.Z0kj8I8W3NfDY6pvyL0mOwHaH8?rs=1&pid=ImgDetMain&o=7&rm=3');">
+                                </div>
+                                <!-- Slide 2 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2020/03/04/12/52/hiking-4901561_1280.jpg');">
+                                </div>
+                                <!-- Slide 3 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://www.gelan.com.br/wp-content/uploads/2024/10/004.jpg');">
+                                </div>
+                                <!-- Slide 4 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2020/02/06/11/59/tracking-4824003_1280.jpg');">
+                                </div>
+                            </div>
+
+                            <!-- Botões de navegação -->
+                            <button class="ramo-carousel-btn ramo-carousel-prev" aria-label="Slide anterior">
+                                ⬅️
+                            </button>
+                            <button class="ramo-carousel-btn ramo-carousel-next" aria-label="Próximo slide">
+                                ➡️
+                            </button>
+
+                            <!-- Indicadores -->
+                            <div class="ramo-carousel-indicators"></div>
+                        </div>
+
+                        <div class="ramo-overlay">
+                            <span class="ramo-age">11-14</span>
+                        </div>
+                    </div>
+                    <div class="ramo-header-text">
+                        <h3>Escoteiro</h3>
+                        <p class="ramo-subtitle">Desafios e Descobertas</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <p>Técnicas escoteiras, vida em patrulha e desenvolvimento de autonomia através de aventuras ao
+                            ar livre.</p>
+                        <ul>
+                            <li>Técnicas de acampamento e pioneiria</li>
+                            <li>Orientação, nós e primeiros socorros</li>
+                            <li>Trabalho em equipe e liderança</li>
+                            <li>Projetos de serviço comunitário</li>
+                            <li>Progressão por especialidades</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sênior -->
+            <div class="ramo-section fade-in-up">
+                <div class="ramo-header">
+                    <div class="ramo-icon senior">
+                        <!-- Carrossel para fotos do ramo Sênior -->
+                        <div class="ramo-carousel" data-ramo="senior">
+                            <div class="ramo-carousel-slides">
+                                <!-- Slide 1 -->
+                                <div class="ramo-carousel-slide active"
+                                    style="background-image: url('https://www.escoteiros.org.br/wp-content/uploads/2025/07/Logo_ramo_senior_principal.png');">
+                                </div>
+                                <!-- Slide 2 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2017/08/06/05/27/food-2589093_1280.jpg');">
+                                </div>
+                                <!-- Slide 3 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2024/04/01/10/54/camping-8668615_1280.jpg');">
+                                </div>
+                                <!-- Slide 4 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2022/11/07/10/38/mountains-7576111_1280.jpg');">
+                                </div>
+                            </div>
+
+                            <!-- Botões de navegação -->
+                            <button class="ramo-carousel-btn ramo-carousel-prev" aria-label="Slide anterior">
+                                ⬅️
+                            </button>
+                            <button class="ramo-carousel-btn ramo-carousel-next" aria-label="Próximo slide">
+                                ➡️
+                            </button>
+
+                            <!-- Indicadores -->
+                            <div class="ramo-carousel-indicators"></div>
+                        </div>
+
+                        <div class="ramo-overlay">
+                            <span class="ramo-age">15-17</span>
+                        </div>
+                    </div>
+                    <div class="ramo-header-text">
+                        <h3>Sênior</h3>
+                        <p class="ramo-subtitle">Expedições e Liderança</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <p>Expedições complexas, projetos comunitários e desenvolvimento de habilidades de liderança.
+                        </p>
+                        <ul>
+                            <li>Expedições e aventuras desafiadoras</li>
+                            <li>Projetos de impacto comunitário</li>
+                            <li>Planejamento e execução de atividades</li>
+                            <li>Desenvolvimento de autonomia</li>
+                            <li>Preparação para o ramo Pioneiro</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pioneiro -->
+            <div class="ramo-section fade-in-up">
+                <div class="ramo-header">
+                    <div class="ramo-icon pioneiro">
+                        <!-- Carrossel para fotos do ramo Pioneiro -->
+                        <div class="ramo-carousel" data-ramo="pioneiro">
+                            <div class="ramo-carousel-slides">
+                                <!-- Slide 1 -->
+                                <div class="ramo-carousel-slide active"
+                                    style="background-image: url('imagens/clagelan.jpeg');">
+                                </div>
+                                <!-- Slide 2 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2016/07/28/18/41/fireplace-1548786_1280.jpg');">
+                                </div>
+                                <!-- Slide 3 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2022/04/13/20/56/backpack-7131142_1280.jpg');">
+                                </div>
+                                <!-- Slide 4 -->
+                                <div class="ramo-carousel-slide"
+                                    style="background-image: url('https://cdn.pixabay.com/photo/2017/02/14/08/51/wintry-2065342_1280.jpg');">
+                                </div>
+                            </div>
+
+                            <!-- Botões de navegação -->
+                            <button class="ramo-carousel-btn ramo-carousel-prev" aria-label="Slide anterior">
+                                ⬅️
+                            </button>
+                            <button class="ramo-carousel-btn ramo-carousel-next" aria-label="Próximo slide">
+                                ➡️
+                            </button>
+
+                            <!-- Indicadores -->
+                            <div class="ramo-carousel-indicators"></div>
+                        </div>
+
+                        <div class="ramo-overlay">
+                            <span class="ramo-age">18-21</span>
+                        </div>
+                    </div>
+                    <div class="ramo-header-text">
+                        <h3>Pioneiro</h3>
+                        <p class="ramo-subtitle">Projetos e Transição</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <p>Projetos de impacto social, voluntariado e preparação para a vida adulta com foco em
+                            cidadania ativa.</p>
+                        <ul>
+                            <li>Projetos sociais de grande impacto</li>
+                            <li>Voluntariado e mentoria</li>
+                            <li>Desenvolvimento profissional</li>
+                            <li>Transição para a vida adulta</li>
+                            <li>Liderança avançada e tomada de decisão</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="container">
+                <h2>Qual Ramo é para Você?</h2>
+                <p>Encontre o ramo ideal para sua faixa etária e comece sua aventura!</p>
+                <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j8Xu91UQ0JRSjQ0S1IzS1gxVE9LQlpUTkdLRDlTSS4u"
+                    class="btn btn-large" target="_blank">
+                    ➡️ Inscreva-se Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Página Atividades (com carrossel) -->
+    <section id="atividades" class="page">
+        <div class="hero hero4 hero-carousel">
+            <div class="hero-overlay">
+                <div class="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2019/07/15/10/57/backpack-4339090_1280.jpg');">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2021/07/04/23/47/rappelling-6387784_1280.jpg');">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2023/09/18/16/47/ground-camping-8260968_1280.jpg');">
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2014/03/26/21/00/climber-299018_1280.jpg');">
+                    </div>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="fade-in-up">Atividades</h1>
+                <p class="fade-in-up">Aventuras que educam para a vida</p>
             </div>
         </div>
 
         <div class="container section-padding">
             <h2 class="section-title">Nossas Atividades</h2>
+
             <div class="cards">
-                <div class="card">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Acampamentos Regulares</h3>
-                        <p>Os escoteiros participam regularmente de acampamentos onde praticam técnicas de
-                            sobrevivência, montagem de barracas, preparo de alimentos e atividades ao ar livre.</p>
+                        <h3>🏕️ Acampamentos</h3>
+                        <p>Prática de sobrevivência, montagem de barracas e atividades ao ar livre em contato direto com
+                            a natureza.</p>
+                        <ul>
+                            <li>Acampamento de grupo</li>
+                            <li>Acampamentos regionais</li>
+                            <li>Acampamentos nacionais</li>
+                            <li>Jornadas e expedições</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="card">
+
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Atividades Especiais</h3>
-                        <p>Realizamos diversas atividades especiais como: jogos cooperativos, competições
-                            esportivas,
-                            oficinas de nós e amarras, técnicas de primeiros socorros, orientação com bússola e
-                            mapa.
+                        <h3>🧗🏻‍♂️ Atividades Especiais</h3>
+                        <p>Jogos cooperativos, competições saudáveis e oficinas de habilidades para desenvolvimento
+                            integral.</p>
+                        <ul>
+                            <li>Jogos de integração</li>
+                            <li>Competições esportivas</li>
+                            <li>Oficinas de habilidades</li>
+                            <li>Atividades culturais</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <h3>🌱 Serviço Comunitário</h3>
+                        <p>Projetos ambientais, ações sociais e campanhas para construção de uma sociedade mais justa e
+                            sustentável.</p>
+                        <ul>
+                            <li>Limpeza de áreas verdes</li>
+                            <li>Campanhas de doação</li>
+                            <li>Projetos educativos</li>
+                            <li>Ações de solidariedade</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-with-background">
+            <div class="container">
+                <h2 class="section-title1">Calendário de Atividades</h2>
+
+                <!-- Controles do calendário -->
+                <div class="calendar-controls">
+                    <button class="calendar-btn" id="calendar-prev" title="Mês anterior">
+                        ⬅️
+                    </button>
+                    <h3 id="calendar-month-year">Março 2024</h3>
+                    <button class="calendar-btn" id="calendar-next" title="Próximo mês">
+                        ➡️
+                    </button>
+                    <button class="calendar-btn" id="calendar-today" title="Ir para hoje">
+                        🗓️
+                    </button>
+                    <button class="calendar-btn calendar-add-btn" id="calendar-add-event" title="Adicionar evento">
+                        ➕
+                    </button>
+                </div>
+
+                <!-- Grade do calendário -->
+                <div class="calendar-grid">
+                    <div class="calendar-header">Dom</div>
+                    <div class="calendar-header">Seg</div>
+                    <div class="calendar-header">Ter</div>
+                    <div class="calendar-header">Qua</div>
+                    <div class="calendar-header">Qui</div>
+                    <div class="calendar-header">Sex</div>
+                    <div class="calendar-header">Sáb</div>
+
+                    <!-- Os dias serão inseridos via JavaScript -->
+                    <div id="calendar-days" class="calendar-days"></div>
+                </div>
+
+                <!-- Modal de adicionar evento -->
+                <div class="activity-modal" id="add-event-modal">
+                    <div class="modal-content">
+                        <button class="modal-close" id="add-event-close">&times;</button>
+                        <div class="modal-header">
+                            <h3>Adicionar Nova Atividade</h3>
+                        </div>
+                        <div class="modal-body">
+                            <form id="add-event-form">
+                                <div class="form-group">
+                                    <label for="event-title">
+                                        Título da Atividade:
+                                    </label>
+                                    <input type="text" id="event-title" name="title" required
+                                        placeholder="Ex: Acampamento Regional">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="event-date">
+                                            Data:
+                                        </label>
+                                        <input type="date" id="event-date" name="date" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="event-time">
+                                            Horário:
+                                        </label>
+                                        <input type="text" id="event-time" name="time" required
+                                            placeholder="Ex: 14:00 - 17:00">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="event-location">
+                                        Local:
+                                    </label>
+                                    <input type="text" id="event-location" name="location" required
+                                        placeholder="Ex: Parque do Planalto">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="event-ramo">
+                                        Ramos:
+                                    </label>
+                                    <select id="event-ramo" name="ramo" multiple size="4" required>
+                                        <option value="todos">Todos os Ramos</option>
+                                        <option value="lobinho">Lobinho (6,5-10 anos)</option>
+                                        <option value="escoteiro">Escoteiro (11-14 anos)</option>
+                                        <option value="senior">Sênior (15-17 anos)</option>
+                                        <option value="pioneiro">Pioneiro (18-21 anos)</option>
+                                        <option value="adultos">Adultos (Diretoria)</option>
+                                    </select>
+                                    <small class="form-help">Segure Ctrl (ou Cmd no Mac) para selecionar múltiplos
+                                        ramos</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="event-description">
+                                        Descrição:
+                                    </label>
+                                    <textarea id="event-description" name="description" rows="4"
+                                        placeholder="Descreva a atividade..."></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="event-notes">
+                                        Observações:
+                                    </label>
+                                    <textarea id="event-notes" name="notes" rows="3"
+                                        placeholder="Informações adicionais..."></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="event-type">
+                                        Tipo de Atividade:
+                                    </label>
+                                    <select id="event-type" name="type">
+                                        <option value="acampamento">Acampamento</option>
+                                        <option value="jogo">Grande Jogo Escoteiro</option>
+                                        <option value="cerimonia">Reunião Normal</option>
+                                        <option value="workshop">Reunião de Pais e Responsáveis</option>
+                                        <option value="ambiental">MultEco</option>
+                                        <option value="comunitario">MultCom</option>
+                                        <option value="cultural">Jota Joti</option>
+                                        <option value="reuniao">Reunião Especial</option>
+                                        <option value="outro">Outro</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="event-responsavel">
+                                        Responsável:
+                                    </label>
+                                    <input type="text" id="event-responsavel" name="responsavel"
+                                        placeholder="Nome do responsável">
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline"
+                                        id="cancel-add-event">Cancelar</button>
+                                    <button type="submit" class="btn" id="save-event">
+                                        Salvar Atividade
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal de detalhes da atividade -->
+                <div class="activity-modal" id="activity-modal">
+                    <div class="modal-content">
+                        <button class="modal-close" id="modal-close">&times;</button>
+                        <div class="modal-header">
+                            <div class="modal-date">
+                                <span class="modal-day">07</span>
+                                <span class="modal-month">Fev</span>
+                                <span class="modal-year">2024</span>
+                            </div>
+                            <h3 id="modal-title">Título da Atividade</h3>
+                        </div>
+                        <div class="modal-body">
+                            <div class="modal-info">
+                                <div class="info-item">
+                                    <span id="modal-time">14:00 - 17:00</span>
+                                </div>
+                                <div class="info-item">
+                                    <span id="modal-location">Parque do Planalto</span>
+                                </div>
+                                <div class="info-item">
+                                    <span id="modal-ramo">Todos os Ramos</span>
+                                </div>
+                                <div class="info-item" id="modal-responsavel-container">
+                                    <span id="modal-responsavel">Responsável</span>
+                                </div>
+                            </div>
+                            <div class="modal-description">
+                                <h4>Descrição</h4>
+                                <p id="modal-description">Descrição detalhada da atividade.</p>
+                            </div>
+                            <div class="modal-notes" id="modal-notes">
+                                <h4>Observações</h4>
+                                <p>Trazer: uniforme completo, garrafa de água, lanche.</p>
+                            </div>
+                            <div class="modal-actions">
+                                <button class="btn btn-outline" id="edit-activity">
+                                    Editar
+                                </button>
+                                <button class="btn btn-outline" id="delete-activity">
+                                    Excluir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="container">
+                <h2>Participe das Nossas Atividades!</h2>
+                <p>Para se inscrever em qualquer atividade, acesse o sistema Paxtu dos Escoteiros do Brasil.</p>
+                <a href="https://paxtu.escoteiros.org.br/meupaxtu/index.jsp" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-large">
+                    Acessar o Paxtu
+                </a>
+                <div class="paxtu-instructions"
+                    style="margin-top: 2rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h4 style="color: white; margin-bottom: 0.5rem;"> Como se inscrever:</h4>
+                    <ol style="color: rgba(255,255,255,0.9); padding-left: 1.5rem;">
+                        <li>Acesse o site do Paxtu</li>
+                        <li>Faça login com sua conta escoteira</li>
+                        <li>Busque pelo 46° GELAN</li>
+                        <li>Encontre a atividade desejada</li>
+                        <li>Realize sua inscrição</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Página Voluntário Escotista (com carrossel) -->
+    <section id="voluntario" class="page">
+        <div class="hero hero hero-carousel">
+            <div class="hero-overlay">
+                <div class="carousel-slides">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2016/11/29/04/17/bonfire-1867275_1280.jpg');">
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2020/01/11/07/39/north-4756774_1280.jpg');">
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://www.gelan.com.br/wp-content/uploads/2024/10/004.jpg');">
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide"
+                        style="background-image: url('https://cdn.pixabay.com/photo/2017/08/07/15/44/people-2605056_1280.jpg');">
+                    </div>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
+            <!-- Conteúdo do hero -->
+            <div class="hero-content">
+                <h1 class="fade-in-up">Voluntário Escotista</h1>
+                <p class="fade-in-up">Faça parte da transformação de jovens e construa um mundo melhor</p>
+                <div class="hero-buttons fade-in-up">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScC4_OU9UGdXNEfdp-0qZ0o5K2-topCTfrfdM7R5zqWzXcfpA/viewform?pli=1"
+                        class="btn btn-large nav-link" data-page="voluntario" target="_blank">
+                        🏕️ Seja um Voluntário
+                    </a>
+
+                    <a href="https://www.escoteiros.org.br/ser-voluntario/" class="btn btn-outline btn-large nav-link"
+                        data-page="voluntario" target="_blank">
+                        🌟 Conheça os Benefícios
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="container section-padding">
+            <h2 class="section-title">Por que ser Voluntário Escotista?</h2>
+            <p class="section-subtitle">Transforme vidas enquanto transforma a sua</p>
+
+            <div class="cards">
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            👨‍🏫
+                        </div>
+                        <h3>Impacto Social</h3>
+                        <p>Contribua diretamente para a formação de jovens cidadãos conscientes, responsáveis e
+                            comprometidos com um mundo melhor.</p>
+                        <ul>
+                            <li>Formação de futuros líderes</li>
+                            <li>Desenvolvimento de valores</li>
+                            <li>Transformação social</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            🤝
+                        </div>
+                        <h3>Crescimento Pessoal</h3>
+                        <p>Desenvolva habilidades de liderança, comunicação, trabalho em equipe e resolução de problemas
+                            em um ambiente desafiador.</p>
+                        <ul>
+                            <li>Liderança e gestão</li>
+                            <li>Comunicação eficaz</li>
+                            <li>Trabalho em equipe</li>
+                            <li>Resolução de conflitos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            🏕️
+                        </div>
+                        <h3>Experiências Únicas</h3>
+                        <p>Viva aventuras, acampamentos, atividades ao ar livre e momentos inesquecíveis enquanto educa.
                         </p>
+                        <ul>
+                            <li>Acampamentos e expedições</li>
+                            <li>Atividades ao ar livre</li>
+                            <li>Convivência com a natureza</li>
+                            <li>Aventuras memoráveis</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="card">
-                    <div class="card-content">
-                        <h3>Serviço Comunitário</h3>
-                        <p>Os escoteiros desenvolvem projetos de serviço comunitário, ajudando em causas sociais,
-                            ambientais e de melhoria da comunidade local.</p>
+            </div>
+        </div>
+
+        <div class="content-with-background" id="beneficios">
+            <div class="container">
+                <h2 class="section-title1">Benefícios de Ser Voluntário</h2>
+
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <h3>🎓</h3>
+                        <p>Formação</p>
+                        <small>Treinamento e capacitação contínua</small>
+                    </div>
+                    <div class="stat-item">
+                        <h3>🤝</h3>
+                        <p>Rede</p>
+                        <small>Network com outros voluntários</small>
+                    </div>
+                    <div class="stat-item">
+                        <h3>📜</h3>
+                        <p>Certificação</p>
+                        <small>Certificado de experiência</small>
+                    </div>
+                    <div class="stat-item">
+                        <h3>❤️</h3>
+                        <p>Realização</p>
+                        <small>Satisfação pessoal e profissional</small>
                     </div>
                 </div>
-                <div class="card">
+            </div>
+        </div>
+
+        <div class="container section-padding">
+            <h2 class="section-title">Como Funciona?</h2>
+            <p class="section-subtitle">O passo a passo para se tornar um voluntário escotista</p>
+
+            <div class="cards">
+                <div class="card fade-in-up">
                     <div class="card-content">
-                        <h3>Eventos Regionais e Nacionais</h3>
-                        <p>Participamos de eventos escoteiros regionais e nacionais, como jamborees, que reúnem
-                            milhares
-                            de escoteiros para compartilhar experiências e fazer novas amizades.</p>
+                        <div class="card-icon">
+                            1️⃣
+                        </div>
+                        <h3>Inscrição</h3>
+                        <p>Preencha o formulário de interesse com seus dados e disponibilidade.</p>
+                        <ul>
+                            <li>Dados pessoais</li>
+                            <li>Experiência prévia</li>
+                            <li>Disponibilidade de horários</li>
+                            <li>Ramo de interesse</li>
+                        </ul>
                     </div>
+                </div>
+
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            2️⃣
+                        </div>
+                        <h3>Entrevista</h3>
+                        <p>Conversaremos para conhecer melhor seus interesses, habilidades e expectativas.</p>
+                        <ul>
+                            <li>Entrevista com a diretoria</li>
+                            <li>Conhecimento do escotismo</li>
+                            <li>Expectativas e objetivos</li>
+                            <li>Alinhamento de valores</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            3️⃣
+                        </div>
+                        <h3>Capacitação</h3>
+                        <p>Participe do treinamento inicial e das formações específicas do ramo escolhido.</p>
+                        <ul>
+                            <li>Treinamento básico</li>
+                            <li>Formação do ramo</li>
+                            <li>Primeiros socorros</li>
+                            <li>Atividades práticas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card fade-in-up">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            4️⃣
+                        </div>
+                        <h3>Atuação</h3>
+                        <p>Comece sua jornada como voluntário, acompanhado por escotistas experientes.</p>
+                        <ul>
+                            <li>Acompanhamento inicial</li>
+                            <li>Planejamento de atividades</li>
+                            <li>Participação em reuniões</li>
+                            <li>Desenvolvimento contínuo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="container">
+                <h2>Pronto para fazer a diferença?</h2>
+                <p>Junte-se a nossa equipe de voluntários e seja parte da transformação de jovens em cidadãos
+                    conscientes e preparados para o futuro.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScC4_OU9UGdXNEfdp-0qZ0o5K2-topCTfrfdM7R5zqWzXcfpA/viewform?pli=1"
+                    class="btn btn-large nav-link" data-page="voluntario" target="_blank">
+                    🏕️ Quero ser Voluntário
+                </a>
+                <div class="contact-info" style="margin-top: 2rem; color: rgba(255,255,255,0.9);">
+                    <p> Dúvidas? Entre em contato: comunicacaogelan@gmail.com</p>
                 </div>
             </div>
         </div>
@@ -1134,266 +1216,61 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Sobre o 46° GELAN</h3>
-                    <p>O 46° Grupo Escoteiro Lagoa do Nado é uma organização educacional que promove o desenvolvimento
-                        integral de crianças e jovens através do método escoteiro.</p>
+                    <h3>46° GELAN</h3>
+                    <p>Grupo Escoteiro Lagoa do Nado - Belo Horizonte/MG</p>
+                    <div class="footer-logo">
+                        <img src="gelan1.png" alt="Logo 46° GELAN">
+                    </div>
                 </div>
+
                 <div class="footer-section">
                     <h3>Contato</h3>
-                    <p><i class="fas fa-envelope"></i> contato@46gelan.org.br</p>
-                    <p><i class="fas fa-phone"></i> (31) 1234-5678</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Parque do Planalto, Belo Horizonte - MG</p>
+                    <p>🏡 Rua São José do Jacuri - 100, Planalto/MG</p>
+                    <p>⏰ Sábados 14h-17h</p>
+                    <p>✉️ comunicacaogelan@gmail.com</p>
                 </div>
+
                 <div class="footer-section">
                     <h3>Redes Sociais</h3>
                     <div class="social-links">
-                        <a href="https://web.facebook.com/46gelan" target="_blank" rel="noopener" aria-label="Facebook">
-                            <i class="fab fa-facebook-f"></i>
+                        <a href="https://web.facebook.com/46gelan" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook as"></i>
                         </a>
-                        <a href="https://www.instagram.com/gelan.46?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                            target="_blank" rel="noopener" aria-label="Instagram">
-                            <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/gelan.46" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram black"></i>
                         </a>
-                        <a href="https://www.tiktok.com/@gelagoadonado?is_from_webapp=1&sender_device=pc"
-                            target="_blank" rel="noopener" aria-label="TikTok">
-                            <i class="fab fa-tiktok"></i>
+                        <a href="https://www.tiktok.com/@gelagoadonado" target="_blank" aria-label="TikTok">
+                            <i class="fab fa-tiktok os"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@grupoescoteirolagoadonado8248" target="_blank"
+                            aria-label="Canal Principal">
+                            <i class="fab fa-youtube ds"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@RickCamara" target="_blank" aria-label="Canal de Eventos">
+                            <i class="fab fa-youtube red"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@MarcioReges" target="_blank" aria-label="Canal de Eventos">
+                            <i class="fab fa-youtube blue"></i>
                         </a>
                     </div>
                 </div>
             </div>
+
             <div class="footer-bottom">
-                <p>&copy; 2023 46° GELAN - Grupo Escoteiro Lagoa do Nado. Todos os direitos reservados.</p>
+                <p class="footer-credits">"Formar jovens cidadãos conscientes através do método escoteiro, desenvolvendo
+                    valores, habilidades e atitudes para um mundo melhor."</p>
+                <p>&copy; 2024 46° GELAN - Grupo Escoteiro Lagoa do Nado - Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <a href="#" class="back-to-top" aria-label="Voltar ao topo">
-        <i class="fas fa-chevron-up"></i>
+    <!-- Back to Top -->
+    <a href="#inicio" class="back-to-top" aria-label="Voltar ao topo">
+        ⬆️
     </a>
 
-    <script>
-        // Configuração do EmailJS - SUBSTITUA COM SUAS CHAVES
-        emailjs.init("SUA_PUBLIC_KEY_AQUI");
-
-        // Navegação entre páginas
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', function (e) {
-                // Ignorar links externos
-                if (this.classList.contains('external-link') || this.getAttribute('target') === '_blank') {
-                    return;
-                }
-
-                e.preventDefault();
-
-                // Remove a classe active de todos os links
-                document.querySelectorAll('.nav-link').forEach(l => {
-                    l.classList.remove('active');
-                });
-
-                // Adiciona a classe active ao link clicado
-                this.classList.add('active');
-
-                // Oculta todas as páginas
-                document.querySelectorAll('.page').forEach(page => {
-                    page.classList.remove('active');
-                });
-
-                // Mostra a página correspondente
-                const pageId = this.getAttribute('data-page');
-                document.getElementById(pageId).classList.add('active');
-
-                // Scroll para o topo
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-
-                // Fechar menu mobile após clicar em um link
-                if (window.innerWidth <= 768) {
-                    document.querySelector('nav ul').classList.remove('show');
-                    document.querySelector('.mobile-menu').setAttribute('aria-expanded', 'false');
-                }
-            });
-        });
-
-        // Menu mobile
-        document.querySelector('.mobile-menu').addEventListener('click', function () {
-            const menu = document.querySelector('nav ul');
-            const isExpanded = this.getAttribute('aria-expanded') === 'true';
-
-            menu.classList.toggle('show');
-            this.setAttribute('aria-expanded', !isExpanded);
-        });
-
-        // Fechar menu ao clicar fora dele (mobile)
-        document.addEventListener('click', function (event) {
-            const nav = document.querySelector('nav');
-            const mobileMenu = document.querySelector('.mobile-menu');
-
-            if (window.innerWidth <= 768 &&
-                !nav.contains(event.target) &&
-                !mobileMenu.contains(event.target)) {
-                document.querySelector('nav ul').classList.remove('show');
-                document.querySelector('.mobile-menu').setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // Header scroll effect
-        window.addEventListener('scroll', function () {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.classList.add('header-scrolled');
-            } else {
-                header.classList.remove('header-scrolled');
-            }
-
-            // Back to top button
-            const backToTop = document.querySelector('.back-to-top');
-            if (window.scrollY > 300) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
-        });
-
-        // Back to top functionality
-        document.querySelector('.back-to-top').addEventListener('click', function (e) {
-            e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        // Form submission com EmailJS
-        document.getElementById('form-participar').addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            const submitBtn = document.getElementById('submit-btn');
-            const form = this;
-
-            // Validar idade
-            const idade = parseFloat(document.getElementById('idade').value);
-            if (idade < 6.5 || idade > 21) {
-                showStatusMessage('Por favor, insira uma idade válida entre 6,5 e 21 anos.', 'error');
-                return;
-            }
-
-            // Mostrar estado de loading
-            submitBtn.classList.add('btn-loading');
-            form.classList.add('loading');
-
-            // Coletar dados do formulário
-            const formData = {
-                nome: document.getElementById('nome').value,
-                email: document.getElementById('email').value,
-                telefone: document.getElementById('telefone').value,
-                idade: idade,
-                cidade: document.getElementById('cidade').value,
-                interesse: getRamoNome(document.getElementById('interesse').value),
-                mensagem: document.getElementById('mensagem').value,
-                data: new Date().toLocaleString('pt-BR'),
-                faixa_etaria: getFaixaEtaria(idade)
-            };
-
-            // Enviar email usando EmailJS
-            emailjs.send('service_kxui4tu', 'template_gelan', formData)
-                .then(function (response) {
-                    console.log('SUCCESS!', response.status, response.text);
-                    showStatusMessage('Obrigado pelo seu interesse no 46° GELAN! Entraremos em contato em breve.', 'success');
-                    form.reset();
-                }, function (error) {
-                    console.log('FAILED...', error);
-                    showStatusMessage('Houve um erro ao enviar o formulário. Por favor, tente novamente ou entre em contato diretamente conosco.', 'error');
-                })
-                .finally(function () {
-                    // Remover estado de loading
-                    submitBtn.classList.remove('btn-loading');
-                    form.classList.remove('loading');
-                });
-        });
-
-        // Função para converter o valor do ramo para nome completo
-        function getRamoNome(valor) {
-            const ramos = {
-                'lobinho': 'Ramo Lobinho (6,5-10 anos)',
-                'escoteiro': 'Ramo Escoteiro (11-14 anos)',
-                'senior': 'Ramo Sênior (15-17 anos)',
-                'pioneiro': 'Ramo Pioneiro (18-21 anos)'
-            };
-            return ramos[valor] || valor;
-        }
-
-        // Função para determinar a faixa etária baseada na idade
-        function getFaixaEtaria(idade) {
-            if (idade >= 6.5 && idade <= 10) {
-                return 'Lobinho (6,5-10 anos)';
-            } else if (idade >= 11 && idade <= 14) {
-                return 'Escoteiro (11-14 anos)';
-            } else if (idade >= 15 && idade <= 17) {
-                return 'Sênior (15-17 anos)';
-            } else if (idade >= 18 && idade <= 21) {
-                return 'Pioneiro (18-21 anos)';
-            } else {
-                return 'Fora da faixa etária dos ramos';
-            }
-        }
-
-        // Função para mostrar mensagens de status
-        function showStatusMessage(message, type) {
-            // Remover mensagens anteriores
-            const existingMessage = document.querySelector('.status-message');
-            if (existingMessage) {
-                existingMessage.remove();
-            }
-
-            // Criar nova mensagem
-            const statusMessage = document.createElement('div');
-            statusMessage.className = `status-message status-${type}`;
-            statusMessage.textContent = message;
-
-            // Inserir antes do formulário
-            const formContainer = document.querySelector('.form-container');
-            formContainer.insertBefore(statusMessage, formContainer.firstChild);
-
-            // Auto-remover após 5 segundos (apenas para sucesso)
-            if (type === 'success') {
-                setTimeout(() => {
-                    statusMessage.remove();
-                }, 5000);
-            }
-        }
-
-        // Validação de idade em tempo real
-        document.getElementById('idade').addEventListener('input', function () {
-            const idade = parseFloat(this.value);
-            const interesseSelect = document.getElementById('interesse');
-
-            if (idade >= 6.5 && idade <= 10) {
-                interesseSelect.value = 'lobinho';
-            } else if (idade >= 11 && idade <= 14) {
-                interesseSelect.value = 'escoteiro';
-            } else if (idade >= 15 && idade <= 17) {
-                interesseSelect.value = 'senior';
-            } else if (idade >= 18 && idade <= 21) {
-                interesseSelect.value = 'pioneiro';
-            } else {
-                interesseSelect.value = '';
-            }
-        });
-
-        // Fallback para quando JavaScript está desabilitado
-        document.addEventListener('DOMContentLoaded', function () {
-            // Mostrar apenas a página inicial se JS estiver desabilitado
-            if (!document.querySelector('.page.active')) {
-                document.getElementById('inicio').classList.add('active');
-            }
-
-            // Adicionar classe para indicar que JS está habilitado
-            document.body.classList.add('js-enabled');
-        });
-    </script>
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 </body>
 
 </html>
